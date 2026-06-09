@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+
+# Local environments
+.env
+.venv/
+venv/
+env/
+
+# Experiment outputs
+checkpoints/
+data/
+data_repro*/
+PCA_Model/
+PCA_Model_repro*/
+hero/data/
+hero/outputs/
+hero/wandb/
+eval_result/
+pose_aware_tasks/data/
+results/
+results_repro*/
+logs/
+wandb/
+outputs/
+
+# Large artifacts
+pretrained/.hf_cache/
+pretrained/GroundingDINO/
+pretrained/CleanDIFT/
+pretrained/StableDiffusion/
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.pkl
+*.zarr/
+*.hdf5
+*.mp4
+*.log
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

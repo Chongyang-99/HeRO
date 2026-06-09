@@ -1,0 +1,34 @@
+name: place_phone_stand_g
+
+shape_meta: &shape_meta
+  # acceptable types: rgb, low_dim
+  obs:
+    point_cloud:
+      shape: [1024, 3]
+      type: point_cloud
+    agent_pos:
+      shape: [14]
+      type: low_dim
+    feature_point_cloud:
+      shape: [1024, null]
+      type: point_cloud
+  action:
+    shape: [14]
+
+env_runner:
+  _target_: hero.env_runner.hero_runner.HeRORunner
+  max_steps: 300
+  n_obs_steps: ${n_obs_steps}
+  n_action_steps: ${n_action_steps}
+  task_name: robot
+
+dataset:
+  _target_: hero.dataset.hero_dataset.HeRODataset
+  zarr_path: data/zarr_data/place_phone_stand_g_${task_config}_${expert_data_num}_${sample_num}_${n_components}_${feature_type}.zarr
+  horizon: ${horizon}
+  pad_before: ${eval:'${n_obs_steps}-1'}
+  pad_after: ${eval:'${n_action_steps}-1'}
+  seed: 0
+  val_ratio: 0.02
+  max_train_episodes: null
+  use_cleandift_key: us2_us5_us8
